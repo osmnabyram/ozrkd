@@ -153,8 +153,14 @@ noButton.addEventListener("click", () => {
     moveNo(from);
 });
 
+// Safari'nin adres çubuğu açılıp kapanınca sadece yükseklik değişir, buton hâlâ ekrandaysa yerinde kalır.
+let lastWidth = innerWidth;
 addEventListener("resize", () => {
-    if (noCount && !question.hidden) moveNo(noButton.getBoundingClientRect());
+    const from = noButton.getBoundingClientRect();
+    const sameWidth = innerWidth === lastWidth;
+    lastWidth = innerWidth;
+    if (!noCount || question.hidden || (sameWidth && from.bottom <= innerHeight)) return;
+    moveNo(from);
 });
 
 yesButton.addEventListener("click", openLetter);

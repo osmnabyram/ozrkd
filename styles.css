@@ -37,6 +37,11 @@
     display: none !important;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
     display: flex;
     flex-direction: column;
@@ -130,6 +135,7 @@ button {
     line-height: 1.2;
     cursor: pointer;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 button:focus-visible {
@@ -154,8 +160,11 @@ button:focus-visible {
     }
 }
 
-.yes-button:hover {
-    background: #ae2817;
+/* Yan çevrilmiş telefon */
+@media (min-width: 700px) and (max-height: 500px) {
+    .yes-button {
+        font-size: min(calc(1.125rem * var(--buyu, 1)), 10svh);
+    }
 }
 
 .no-button {
@@ -163,8 +172,15 @@ button:focus-visible {
     color: #fff;
 }
 
-.no-button:hover {
-    background: #3b4560;
+/* Dokunmatikte hover basılı kalır, renk takılmasın */
+@media (hover: hover) {
+    .yes-button:hover {
+        background: #ae2817;
+    }
+
+    .no-button:hover {
+        background: #3b4560;
+    }
 }
 
 .no-button.kacti {
