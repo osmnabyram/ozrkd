@@ -1,0 +1,595 @@
+@font-face {
+    font-family: Grandstander;
+    src: url(font/grandstander-latin-ext.woff2) format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+    unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA;
+}
+
+@font-face {
+    font-family: Grandstander;
+    src: url(font/grandstander-latin.woff2) format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F;
+}
+
+:root {
+    --gok: #a9bdcc;
+    --zemin: #5d7f70;
+    --murekkep: #232a3b;
+    --kirmizi: #c8321f;
+    /* script.js her "Yok git"te artırır, ayının kulakları düşer */
+    --dusuk: 0;
+}
+
+[data-durum="affetti"] {
+    --gok: #cb8d4a;
+    --zemin: #4c7a4d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: clip;
+    background: var(--gok);
+    color: var(--murekkep);
+    font: 500 1.125rem/1.45 Grandstander, "Trebuchet MS", sans-serif;
+    font-variant-ligatures: none;
+}
+
+/* Buton büyüdükçe sahne küçülüp yer açar, sayfa kaymaz */
+[data-durum="kus"] {
+    height: 100vh;
+    height: 100svh;
+}
+
+[data-durum="kus"] .sahne {
+    flex: 0 1 auto;
+    min-height: 11rem;
+}
+
+/* Affedince sıra: hava kararır, yağmur diner (1.6 sn), şemsiye kapanır (2.3), ufuk kızarır, güneş yavaşça doğar (2 - 8),
+   tavşan döner (script.js, 2.4 - 4.3), kalpler başlar (4.4) */
+[data-durum="affetti"],
+[data-durum="affetti"] .kuru {
+    animation: hava 7.5s ease-in-out;
+}
+
+@keyframes hava {
+    0% { background-color: #a9bdcc; fill: #a9bdcc; }
+    11%, 23% { background-color: #748a9b; fill: #748a9b; }
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 34rem);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 6svh, 4rem) 1.5rem 1rem;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(1.9rem, 8.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    text-wrap: balance;
+    margin-bottom: 0.75rem;
+}
+
+h1:focus {
+    outline: none;
+}
+
+#mektup {
+    text-align: left;
+}
+
+#mektup h1 {
+    font-size: clamp(1.4rem, 6.2vw, 2.1rem);
+}
+
+#mektup p {
+    margin-bottom: min(0.7rem, 1.2svh);
+    text-wrap: pretty;
+}
+
+#mektup .imza {
+    font-weight: 800;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+button {
+    min-height: 3rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.7em 1.3em 0.6em;
+    border: 0;
+    border-radius: 0.9em;
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--murekkep);
+    outline-offset: 3px;
+}
+
+.yes-button {
+    /* --buyu her "Yok git"te artar; ekrana sığdığı yerde durur */
+    padding: calc(0.6rem + 0.14em) 1.5rem 0.6rem;
+    border-radius: min(0.9em, 1.75rem);
+    font-size: min(calc(1.125rem * var(--buyu, 1)), 15.5vw, 8svh);
+    background: var(--kirmizi);
+    color: #fff;
+}
+
+@media (min-width: 700px) {
+    .yes-button {
+        flex-shrink: 0;
+        font-size: min(calc(1.125rem * var(--buyu, 1)), 11vw, 20svh);
+        white-space: nowrap;
+    }
+}
+
+.yes-button:hover {
+    background: #ae2817;
+}
+
+.no-button {
+    background: var(--murekkep);
+    color: #fff;
+}
+
+.no-button:hover {
+    background: #3b4560;
+}
+
+.no-button.kacti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 3;
+}
+
+/* Yağmur: tek katman, sadece transform oynuyor */
+.yagmur {
+    position: fixed;
+    inset: -320px 0 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='320' stroke='%23dbe6ee' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 22v16M52 118v20M88 48v13M121 196v18M160 90v15M36 250v17M104 288v14M148 262v20M70 190v12'/%3E%3C/svg%3E");
+    animation: yagmur 1.5s linear infinite;
+    transition: opacity 0.9s ease 0.7s;
+    pointer-events: none;
+}
+
+[data-durum="affetti"] .yagmur {
+    opacity: 0;
+}
+
+@keyframes yagmur {
+    to { transform: translateY(320px); }
+}
+
+.sahne {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(100%, 60svh, 40rem);
+    margin: auto auto 0;
+    overflow: visible;
+    pointer-events: none;
+}
+
+/* Mektup açıkken sahne küçülür ki tavşanın döndüğü görünsün */
+[data-durum="affetti"] .sahne {
+    width: min(100%, 42svh);
+}
+
+[data-durum="affetti"] main {
+    padding-top: 5.25rem;
+    margin-bottom: max(-3.5rem, -9svh);
+}
+
+.zemin {
+    fill: var(--zemin);
+    transition: fill 4.5s ease 2s;
+}
+
+.kuru {
+    fill: var(--gok);
+}
+
+[data-durum="affetti"] .kuru {
+    visibility: hidden;
+    transition: visibility 0s 1.65s;
+}
+
+/* Gün doğumu: önce ufuk kızarır, güneş turuncu çıkar, sol kenardan yükselirken altına döner */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(to top, #ec8a55, rgba(236, 138, 85, 0.45) 28%, rgba(236, 138, 85, 0) 62%);
+    opacity: 0;
+    pointer-events: none;
+}
+
+[data-durum="affetti"]::before {
+    opacity: 0.4;
+    animation: safak 7s ease-in-out 1.6s backwards;
+}
+
+@keyframes safak {
+    0% { opacity: 0; }
+    35% { opacity: 1; }
+}
+
+.gunes {
+    --cap: 9rem;
+    position: fixed;
+    top: calc(var(--cap) / -2 + 0.75rem);
+    left: calc(var(--cap) / -2 + 0.75rem);
+    width: var(--cap);
+    height: var(--cap);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+@media (min-width: 1100px) {
+    .gunes {
+        --cap: 11.5rem;
+        top: 2.5rem;
+        left: 4rem;
+    }
+}
+
+.gunes-yol,
+.gunes-yol div,
+.yuvarlak::after {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+}
+
+.yuvarlak {
+    background: radial-gradient(closest-side, #ffedc2, #fcdc93 50%, #f6c56a 88%, rgba(246, 197, 106, 0));
+}
+
+.yuvarlak::after {
+    content: "";
+    background: radial-gradient(closest-side, #ffb870, #f08a48 60%, #e56f3a 90%, rgba(229, 111, 58, 0));
+    opacity: 0;
+}
+
+.gunes-yol .isik {
+    inset: calc(var(--cap) * -2.4);
+    background: radial-gradient(closest-side, rgba(255, 222, 150, 0.75), rgba(255, 210, 130, 0.42) 22%, rgba(255, 200, 115, 0.17) 48%, rgba(255, 195, 110, 0.05) 75%, rgba(255, 195, 110, 0));
+    animation: parilti 5s ease-in-out infinite alternate;
+}
+
+@keyframes parilti {
+    from { opacity: 0.8; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1.05); }
+}
+
+/* Işık huzmeleri: düzensiz aralıklı, yumuşak, neredeyse görünmez */
+.gunes-yol .huzme {
+    inset: calc(var(--cap) * -2);
+    background: conic-gradient(transparent 0deg, rgba(255, 232, 180, 0.5) 13deg, transparent 31deg 52deg, rgba(255, 232, 180, 0.35) 61deg, transparent 74deg 88deg, rgba(255, 232, 180, 0.55) 109deg, transparent 133deg 151deg, rgba(255, 232, 180, 0.3) 158deg, transparent 170deg 196deg, rgba(255, 232, 180, 0.5) 214deg, transparent 229deg 247deg, rgba(255, 232, 180, 0.38) 262deg, transparent 284deg 301deg, rgba(255, 232, 180, 0.5) 322deg, transparent 341deg);
+    -webkit-mask-image: radial-gradient(closest-side, #000 18%, rgba(0, 0, 0, 0.35) 50%, transparent 92%);
+    mask-image: radial-gradient(closest-side, #000 18%, rgba(0, 0, 0, 0.35) 50%, transparent 92%);
+    opacity: 0.6;
+    animation: huzme 150s linear infinite;
+}
+
+@keyframes huzme {
+    to { transform: rotate(1turn); }
+}
+
+[data-durum="affetti"] .gunes {
+    visibility: visible;
+    animation: gunes-x 6s ease-in-out 2s backwards;
+}
+
+[data-durum="affetti"] .gunes-yol {
+    animation: gunes-y 6s cubic-bezier(0.4, 0.1, 0.3, 1) 2s backwards;
+}
+
+[data-durum="affetti"] .yuvarlak::after {
+    animation: kizillik 5.5s ease-in 2s backwards;
+}
+
+@keyframes gunes-x {
+    from { transform: translateX(16vw); }
+}
+
+@keyframes gunes-y {
+    from { transform: translateY(calc(100vh + var(--cap) * 0.4)) scale(1.2); }
+}
+
+@keyframes kizillik {
+    from { opacity: 1; }
+}
+
+.sahne g {
+    transform-box: view-box;
+}
+
+.kafa {
+    transform-origin: 112px 190px;
+    transform: translateY(calc(var(--dusuk) * 15px)) rotate(calc(var(--dusuk) * 9deg));
+    transition: transform 0.6s ease;
+}
+
+.kulak {
+    transition: transform 0.7s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+.kulak.sol {
+    transform-origin: 112px 151px;
+    transform: rotate(calc(-8deg - var(--dusuk) * 46deg));
+}
+
+.kulak.sag {
+    transform-origin: 112px 151px;
+    transform: rotate(calc(8deg + var(--dusuk) * 46deg));
+}
+
+[data-durum="affetti"] .kulak {
+    transform: none;
+}
+
+.agiz,
+.kas path {
+    fill: none;
+    stroke: var(--murekkep);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+}
+
+.kas path {
+    stroke: #4d2e1b;
+    stroke-width: 3.4;
+}
+
+.kas {
+    transition: opacity 0.4s;
+}
+
+.mutlu,
+[data-durum="affetti"] :is(.uzgun, .kas) {
+    opacity: 0;
+}
+
+[data-durum="affetti"] .mutlu {
+    opacity: 1;
+}
+
+.damla {
+    animation: damla 3.2s ease-in infinite;
+}
+
+[data-durum="affetti"] .damla {
+    display: none;
+}
+
+@keyframes damla {
+    0%, 35% { transform: scale(0); opacity: 0; }
+    50% { transform: none; opacity: 1; }
+    62%, 100% { transform: translateY(22px); opacity: 0; }
+}
+
+.damla {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+}
+
+/* Ağlama: "Yok git" dedikçe artar; önce tek tek, sonra çift çift, en son birikinti */
+.uzgun {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    transform: scale(calc(1 + var(--dusuk) * 0.2), calc(1 + var(--dusuk) * 0.45));
+    transition: transform 0.6s ease;
+}
+
+.gozyasi {
+    fill: #dff0fa;
+    opacity: min(1, var(--dusuk) * 3);
+    transition: opacity 0.5s ease;
+}
+
+.gozyasi.cok {
+    opacity: clamp(0, (var(--dusuk) - 0.35) * 3, 1);
+}
+
+.iz path {
+    fill: none;
+    stroke: #bfe0f2;
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: clamp(0, (var(--dusuk) - 0.5) * 2, 0.85);
+    transition: opacity 0.6s ease;
+}
+
+.birikinti {
+    fill: #bfe0f2;
+    transform-origin: 112px 276px;
+    transform: scale(clamp(0, (var(--dusuk) - 0.3) * 1.45, 1));
+    transition: transform 0.9s ease, opacity 0.5s ease;
+}
+
+[data-durum="affetti"] :is(.gozyasi, .iz, .birikinti) {
+    opacity: 0;
+}
+
+.gozyasi path {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: aglama 1.7s ease-in infinite;
+}
+
+.gozyasi path + path {
+    animation-delay: -0.8s;
+}
+
+.gozyasi.cok path {
+    animation-duration: 1.3s;
+}
+
+@keyframes aglama {
+    0% { transform: scale(0); opacity: 0; }
+    35%, 45% { transform: none; opacity: 1; }
+    85%, 100% { transform: translateY(34px); opacity: 0; }
+}
+
+/* Tavşan nefes alır, arada kulağını oynatır */
+[data-durum="kus"] .tavsan {
+    animation: nefes 3.2s ease-in-out infinite;
+}
+
+@keyframes nefes {
+    50% { transform: scale(1.012, 0.982); }
+}
+
+.kipir {
+    transform-origin: 246px 152px;
+    animation: kipir 4.2s ease-in-out infinite;
+}
+
+@keyframes kipir {
+    0%, 82%, 100% { transform: none; }
+    87%, 94% { transform: rotate(13deg); }
+    90.5% { transform: rotate(3deg); }
+}
+
+.goz {
+    transform-origin: 116px 147px;
+    animation: kirp 4.6s infinite;
+}
+
+@keyframes kirp {
+    0%, 95%, 100% { transform: none; }
+    97.5% { transform: scaleY(0.1); }
+}
+
+/* Affedince: tavşan döner (script.js), sonra aralarında kalpler çıkar; bu sahne hiç durmaz */
+.tavsan {
+    transform-origin: 236px 263px;
+}
+
+[data-durum="affetti"] .tavsan {
+    animation: zipla 5s 4.5s infinite;
+}
+
+@keyframes zipla {
+    0%, 26%, 100% { transform: none; }
+    2% { transform: scale(1.06, 0.92); }
+    6% { transform: translateY(-26px) rotate(-4deg); }
+    11% { transform: scale(1.05, 0.94); }
+    13% { transform: none; }
+    15% { transform: scale(1.05, 0.93); }
+    19% { transform: translateY(-18px) rotate(4deg); }
+    24% { transform: scale(1.04, 0.95); }
+}
+
+[data-durum="affetti"] .kafa {
+    animation: sallan 3.4s ease-in-out 2.4s infinite;
+}
+
+@keyframes sallan {
+    25% { transform: rotate(6deg); }
+    75% { transform: rotate(-4deg); }
+}
+
+.kalpler {
+    display: none;
+}
+
+[data-durum="affetti"] .kalpler {
+    display: inline;
+}
+
+.kalpler path {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    opacity: 0;
+}
+
+/* Sayaç "Affettim"e basınca başlasın diye animasyon burada */
+[data-durum="affetti"] .kalpler path {
+    animation: kalp 5.6s linear calc(4.4s + var(--sira)) infinite;
+}
+
+@keyframes kalp {
+    0% { transform: translate(0, 12px) scale(0); opacity: 0; }
+    12% { transform: translate(calc(var(--x) * 0.3), -8px) scale(calc(var(--boy) * 1.15)); opacity: 1; }
+    18% { transform: translate(calc(var(--x) * 0.5), -20px) scale(var(--boy)); }
+    45% { transform: translate(calc(var(--x) * 1.2), -64px) scale(var(--boy)) rotate(9deg); }
+    70% { transform: translate(calc(var(--x) * 0.8), -102px) scale(var(--boy)) rotate(-9deg); opacity: 1; }
+    100% { transform: translate(calc(var(--x) * 1.2), -148px) scale(calc(var(--boy) * 0.8)); opacity: 0; }
+}
+
+[data-durum="affetti"] .semsiye {
+    opacity: 0;
+    transition: opacity 0.35s ease 2.1s;
+}
+
+[data-durum="affetti"] .kumas {
+    transform: scaleX(0.16);
+    transition: transform 0.45s ease-in 1.65s;
+}
+
+.kol {
+    transform-origin: 146px 211px;
+}
+
+[data-durum="affetti"] .kol {
+    transform: rotate(-38deg);
+    transition: transform 0.5s ease 2.3s;
+    animation: salla 4.2s ease-in-out 2.9s infinite;
+}
+
+@keyframes salla {
+    0%, 48%, 100% { transform: rotate(-38deg); }
+    8%, 24%, 40% { transform: rotate(-66deg); }
+    16%, 32% { transform: rotate(-40deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .damla {
+        opacity: 0;
+    }
+
+    .kalpler path:first-child {
+        opacity: 1;
+    }
+}

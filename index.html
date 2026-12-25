@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#a9bdcc">
+    <meta property="og:title" content="Tavşanım, bir bakar mısın">
+    <meta property="og:description" content="Yağmurda bekleyen bir ayı var.">
+    <title>Tavşanım, bir bakar mısın</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐰</text></svg>">
+    <link rel="preload" href="font/grandstander-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-durum="kus">
+    <div class="yagmur" aria-hidden="true"></div>
+    <div class="gunes" aria-hidden="true">
+        <div class="gunes-yol">
+            <div class="isik"></div>
+            <div class="huzme"></div>
+            <div class="yuvarlak"></div>
+        </div>
+    </div>
+
+    <main>
+        <!-- İLK EKRAN -->
+        <section id="soru">
+            <h1>Osman’ı affet :((</h1>
+            <div class="buttons">
+                <button type="button" class="yes-button">Affettim tamam</button>
+                <button type="button" class="no-button">Yok git</button>
+            </div>
+        </section>
+
+        <!-- MEKTUP: yazıları buradan değiştir -->
+        <section id="mektup" hidden>
+            <h1 tabindex="-1">Kafanı karıştırdığım için özür dilerim tavşanım</h1>
+            <p>Ne düşünsen ne desen haklısın. Bunu görüp yanlış anlayabileceğini bilip dikkat etmem lazımdı.</p>
+            <p>Söylediklerini duyunca içim cız etti ki seni üzmek en son isteyeceğim şey. O yüzden özrümün kuru kuru geçmesini istemedim.</p>
+            <p>Buluşunca daha da telafi edeceğim keza.</p>
+            <p class="imza">Ayıcığın</p>
+        </section>
+    </main>
+
+    <svg class="sahne" viewBox="0 0 360 290" role="img"
+        aria-label="Sırtını dönmüş açık kahverengi bir tavşan ve yağmurda ona şemsiye tutan kahverengi bir ayı">
+        <!-- şemsiyenin altı kuru kalsın -->
+        <path class="kuru" d="M156 78 L304 104 L304 250 L168 250Z" />
+        <path class="zemin" d="M-1600 262 C-900 236 -400 262 0 252 C120 246 250 246 360 253 C800 268 1300 236 2000 262 V400 H-1600Z" />
+
+        <g class="ayi">
+            <path d="M112 176 C134 176 151 187 157 206 C165 228 165 252 155 265 L69 265 C59 252 59 228 67 206 C73 187 90 176 112 176Z" fill="#8f5c39" />
+            <path d="M112 202 C128 202 138 214 139 234 C139 252 130 263 112 263 C94 263 85 252 85 234 C86 214 96 202 112 202Z" fill="#a06c44" />
+            <path d="M99 214 l3 7 M112 210 l1 8 M125 214 l-2 7 M105 228 l2 7 M119 228 l-1 7 M96 236 l3 6 M129 236 l-3 6" stroke="#8f5c39" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M80 190 C92 202 132 202 145 190 C138 184 88 184 80 190Z" fill="#6b4126" />
+            <path d="M147 206 l5 7 M152 220 l4 7 M154 235 l3 6" stroke="#75482b" stroke-width="2.6" stroke-linecap="round" />
+            <ellipse cx="80" cy="249" rx="20" ry="16" fill="#83522f" />
+            <ellipse cx="145" cy="249" rx="19" ry="16" fill="#83522f" />
+            <ellipse cx="80" cy="257" rx="15.5" ry="14" fill="#75482b" />
+            <g fill="#c79a6c"><path d="M72 262 C71 255 76 254.5 80 254.5 C84 254.5 89 255 88 262 C86 267 74 267 72 262Z" /><circle cx="71.5" cy="252" r="2.7" /><circle cx="77" cy="248.8" r="3" /><circle cx="83.4" cy="248.9" r="3" /><circle cx="88.8" cy="252.3" r="2.7" /></g>
+            <ellipse cx="145" cy="257" rx="15.5" ry="14" fill="#75482b" />
+            <g fill="#c79a6c"><path d="M137 262 C136 255 141 254.5 145 254.5 C149 254.5 154 255 153 262 C151 267 139 267 137 262Z" /><circle cx="136.5" cy="252" r="2.7" /><circle cx="142" cy="248.8" r="3" /><circle cx="148.4" cy="248.9" r="3" /><circle cx="153.8" cy="252.3" r="2.7" /></g>
+            <path d="M70 196 C80 192 90 198 90 208 C90 220 91 228 93 236 C95 246 82 250 76 243 C66 232 58 206 70 196Z" fill="#7d4e2f" />
+            <path d="M81 241 l0 5 M87 241 l.5 5" stroke="#5a3620" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M70 206 l3 7 M71 219 l4 6 M80 204 l2 6" stroke="#965f3a" stroke-width="2.4" stroke-linecap="round" />
+
+            <g class="kafa">
+                <g class="kulak sol">
+                    <circle cx="82" cy="122" r="13.5" fill="#83522f" />
+                    <path d="M74 124 C73 114 85 111 90 118 C90 126 84 131 80 131 C77 130 74 128 74 124Z" fill="#5a3620" />
+                </g>
+                <g class="kulak sag">
+                    <circle cx="144" cy="122" r="13.5" fill="#83522f" />
+                    <path d="M152 124 C153 114 141 111 136 118 C136 126 142 131 146 131 C149 130 152 128 152 124Z" fill="#5a3620" />
+                </g>
+                <path d="M113 110 C132 110 146 119 151 136 C154 145 158 154 158 163 L151 163 L153 173 L145 172 L144 181 C135 187 124 189 113 189 C102 189 91 187 82 181 L81 172 L73 173 L75 163 L68 163 C68 154 72 145 75 136 C80 119 94 110 113 110Z" fill="#8f5c39" stroke="#8f5c39" stroke-width="3" stroke-linejoin="round" />
+                <path d="M104 115 l2 7 M113 113 l1 8 M122 115 l-1 7 M77 154 l6 3 M78 164 l6 1 M149 154 l-6 3 M148 164 l-6 1" stroke="#a87348" stroke-width="2.6" stroke-linecap="round" />
+                <ellipse cx="99" cy="147" rx="10" ry="9" fill="#75482b" />
+                <ellipse cx="134" cy="147" rx="10" ry="9" fill="#75482b" />
+                <path d="M107 162 C108 147 110 134 117 134 C124 134 126 147 128 162Z" fill="#a87348" />
+                <path d="M117 152 C132 152 141 160 140 171 C139 182 129 187 117 187 C105 187 95 182 94 171 C93 160 102 152 117 152Z" fill="#cfa678" />
+                <path d="M106 158 C106 153 112 152 117 152 C122 152 128 153 128 158 C128 163 121 168 117 168 C113 168 106 163 106 158Z" fill="#2b1a12" />
+                <ellipse cx="113" cy="155.5" rx="3.6" ry="1.5" fill="#7a6257" />
+                <path d="M117 168 V173" stroke="#2b1a12" stroke-width="2.4" stroke-linecap="round" />
+                <path class="agiz uzgun" d="M106 180 Q110 173 117 173 Q124 173 128 180" />
+                <path class="agiz mutlu" d="M103 172 Q109 181 117 173 Q125 181 131 172" />
+                <g class="goz">
+                    <circle cx="100" cy="147" r="5.2" fill="#1f130d" />
+                    <circle cx="133" cy="147" r="5.2" fill="#1f130d" />
+                    <circle cx="102" cy="145" r="1.7" fill="#fff" />
+                    <circle cx="135" cy="145" r="1.7" fill="#fff" />
+                </g>
+                <g class="iz">
+                    <path d="M96 154 Q91 166 93 181" />
+                    <path d="M138 154 Q143 166 141 181" />
+                </g>
+                <g class="gozyasi">
+                    <path d="M96 153 c-3 5 -4 7 -4 9 a4 4 0 0 0 8 0 c0 -2 -1 -4 -4 -9Z" />
+                    <path d="M138 153 c-3 5 -4 7 -4 9 a4 4 0 0 0 8 0 c0 -2 -1 -4 -4 -9Z" />
+                </g>
+                <g class="gozyasi cok">
+                    <path d="M91 155 c-3 5 -4 7 -4 9 a4 4 0 0 0 8 0 c0 -2 -1 -4 -4 -9Z" />
+                    <path d="M143 155 c-3 5 -4 7 -4 9 a4 4 0 0 0 8 0 c0 -2 -1 -4 -4 -9Z" />
+                </g>
+                <g class="kas">
+                    <path d="M89 138 Q96 131 105 131" />
+                    <path d="M144 138 Q137 131 128 131" />
+                </g>
+            </g>
+        </g>
+
+        <ellipse class="birikinti" cx="112" cy="276" rx="58" ry="7" />
+
+        <clipPath id="tavsan-siluet">
+            <path d="M236 178 C268 178 284 210 283 236 C282 258 262 263 236 263 C210 263 190 258 189 236 C188 210 204 178 236 178Z" />
+            <ellipse cx="236" cy="168" rx="31" ry="26" />
+        </clipPath>
+        <!-- parçaların yerini script.js'teki drawTurn hesaplar -->
+        <g class="tavsan">
+            <g id="donus">
+                <path id="kuyruk-arka" d="M248.0 244.0 A5 5 0 0 1 244.5 252.5 A5 5 0 0 1 236.0 256.0 A5 5 0 0 1 227.5 252.5 A5 5 0 0 1 224.0 244.0 A5 5 0 0 1 227.5 235.5 A5 5 0 0 1 236.0 232.0 A5 5 0 0 1 244.5 235.5 A5 5 0 0 1 248.0 244.0Z" fill="#f3e2cc" stroke="#bb9269" stroke-width="2.5" stroke-linejoin="round" />
+                <g class="govde">
+                    <g id="kulak-1">
+                        <path d="M224 150 C208 138 204 108 212 90 C226 98 236 128 235 148Z" fill="#cfa87e" />
+                        <path id="ic-1" d="M224 142 C214 132 211 112 215 101 C224 110 230 128 230 142Z" fill="#e79f95" />
+                    </g>
+                    <g id="kulak-2">
+                        <g class="kipir">
+                            <path d="M248 150 C264 138 268 108 260 90 C246 98 236 128 237 148Z" fill="#d9b48c" />
+                            <path id="ic-2" d="M248 142 C258 132 261 112 257 101 C248 110 242 128 242 142Z" fill="#e79f95" />
+                        </g>
+                    </g>
+                    <path d="M236 178 C268 178 284 210 283 236 C282 258 262 263 236 263 C210 263 190 258 189 236 C188 210 204 178 236 178Z" fill="#d9b48c" />
+                    <ellipse cx="236" cy="168" rx="31" ry="26" fill="#d9b48c" />
+                    <ellipse id="burun-cikinti" cx="236" cy="175" rx="14" ry="11" fill="#d9b48c" />
+                    <path d="M211 184 Q236 202 261 184" fill="none" stroke="#bb9269" stroke-width="3" stroke-linecap="round" />
+                </g>
+                <g clip-path="url(#tavsan-siluet)">
+                    <circle id="goz-1" cx="223" cy="165" r="4" fill="#232a3b" />
+                    <circle id="goz-2" cx="249" cy="165" r="4" fill="#232a3b" />
+                    <ellipse id="yanak-1" cx="215" cy="175" rx="5" ry="3.5" fill="#e79f95" />
+                    <ellipse id="yanak-2" cx="257" cy="175" rx="5" ry="3.5" fill="#e79f95" />
+                    <path id="patiler" d="M226 214 q0 14 7 14 M246 214 q0 14 -7 14" fill="none" stroke="#bb9269" stroke-width="3" stroke-linecap="round" />
+                </g>
+                <g id="burun">
+                    <path d="M232 173 h8 l-4 4.5Z" fill="#d9736b" />
+                    <path d="M236 177 q-4 6 -8 2 M236 177 q4 6 8 2" fill="none" stroke="#232a3b" stroke-width="1.8" stroke-linecap="round" />
+                </g>
+                <path id="kuyruk-on" d="M248.0 244.0 A5 5 0 0 1 244.5 252.5 A5 5 0 0 1 236.0 256.0 A5 5 0 0 1 227.5 252.5 A5 5 0 0 1 224.0 244.0 A5 5 0 0 1 227.5 235.5 A5 5 0 0 1 236.0 232.0 A5 5 0 0 1 244.5 235.5 A5 5 0 0 1 248.0 244.0Z" fill="#f3e2cc" stroke="#bb9269" stroke-width="2.5" stroke-linejoin="round" />
+                <ellipse id="ayak-1" cx="214" cy="261" rx="16" ry="7" fill="#f3e2cc" stroke="#bb9269" stroke-width="2.5" />
+                <ellipse id="ayak-2" cx="258" cy="261" rx="16" ry="7" fill="#f3e2cc" stroke="#bb9269" stroke-width="2.5" />
+            </g>
+        </g>
+
+        <g class="semsiye">
+            <g transform="translate(176 206) rotate(13)">
+                <path d="M0 10 V-160" stroke="#3b4252" stroke-width="4" stroke-linecap="round" />
+                <g class="kumas">
+                    <path d="M-84 -112 C-80 -178 80 -178 84 -112 Q70 -122 56 -112 Q42 -122 28 -112 Q14 -122 0 -112 Q-14 -122 -28 -112 Q-42 -122 -56 -112 Q-70 -122 -84 -112Z" fill="#c8321f" />
+                    <path d="M-28 -112 C-26 -140 -14 -158 0 -162 C14 -158 26 -140 28 -112 Q14 -122 0 -112 Q-14 -122 -28 -112Z" fill="#dd4a35" />
+                </g>
+            </g>
+        </g>
+
+        <!-- şemsiyeden ayının kafasına damlıyor -->
+        <path class="damla" d="M119 78 c-3 5 -4 7 -4 9 a4 4 0 0 0 8 0 c0 -2 -1 -4 -4 -9Z" fill="#e6f1f7" />
+
+        <g class="kol">
+            <path d="M138 199 C146 193 153 202 163 199 C169 196 175 194 181 197 C188 202 186 213 178 215 C166 219 150 219 142 214 C136 210 134 203 138 199Z" fill="#7d4e2f" />
+            <path d="M179 201 l5 0 M180 206.5 l5 .5" stroke="#5a3620" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M149 207 l7 1 M160 206 l6 -1" stroke="#965f3a" stroke-width="2.4" stroke-linecap="round" />
+        </g>
+
+        <g class="kalpler">
+            <path style="--x:-6px;--boy:1.0;--sira:0s" fill="#c8321f" d="M182 176 C176 170 169 166 169 159 C169 151 179 150 182 157 C185 150 195 151 195 159 C195 166 188 170 182 176Z" />
+            <path style="--x:16px;--boy:0.7;--sira:0.7s" fill="#e2625a" d="M182 176 C176 170 169 166 169 159 C169 151 179 150 182 157 C185 150 195 151 195 159 C195 166 188 170 182 176Z" />
+            <path style="--x:-22px;--boy:0.8;--sira:1.4s" fill="#e2625a" d="M182 176 C176 170 169 166 169 159 C169 151 179 150 182 157 C185 150 195 151 195 159 C195 166 188 170 182 176Z" />
+            <path style="--x:7px;--boy:1.25;--sira:2.1s" fill="#c8321f" d="M182 176 C176 170 169 166 169 159 C169 151 179 150 182 157 C185 150 195 151 195 159 C195 166 188 170 182 176Z" />
+            <path style="--x:26px;--boy:0.6;--sira:2.8s" fill="#c8321f" d="M182 176 C176 170 169 166 169 159 C169 151 179 150 182 157 C185 150 195 151 195 159 C195 166 188 170 182 176Z" />
+            <path style="--x:-13px;--boy:0.65;--sira:3.5s" fill="#e2625a" d="M182 176 C176 170 169 166 169 159 C169 151 179 150 182 157 C185 150 195 151 195 159 C195 166 188 170 182 176Z" />
+            <path style="--x:-28px;--boy:1.05;--sira:4.2s" fill="#c8321f" d="M182 176 C176 170 169 166 169 159 C169 151 179 150 182 157 C185 150 195 151 195 159 C195 166 188 170 182 176Z" />
+            <path style="--x:19px;--boy:0.95;--sira:4.9s" fill="#e2625a" d="M182 176 C176 170 169 166 169 159 C169 151 179 150 182 157 C185 150 195 151 195 159 C195 166 188 170 182 176Z" />
+        </g>
+    </svg>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
